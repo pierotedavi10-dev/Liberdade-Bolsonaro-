@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Bolsonaro</title>
+    
+
+  </head>
+    
+  <body>
+  <!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ajude Bolsonaro ser solto</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- ===========================
+       🌟 CSS — PALETA BRASIL
+  ============================ -->
+  <style>
+    :root{
+      --verde:#009739;
+      --amarelo:#FFCC29;
+      --azul:#002776;
+
+      --bg:#00151d;
+      --card:#021f29;
+
+      --text:#f5f5f5;
+      --muted:#9eb7c0;
+
+      --radius:14px;
+      --max-width:1100px;
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      font-family:'Poppins', sans-serif;
+      background:linear-gradient(180deg, #001017 0%, #00232f 100%);
+      color:var(--text);
+      display:flex;
+      justify-content:center;
+      padding:35px;
+      min-height:100vh;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:var(--max-width);
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:32px;
+    }
+
+    @media(max-width:980px){
+      .wrap{grid-template-columns:1fr;}
+    }
+
+    .card{
+      background:var(--card);
+      padding:26px;
+      border-radius:var(--radius);
+      box-shadow:0 8px 30px rgba(0, 0, 0, 0.55);
+      border:1px solid rgba(255,255,255,0.05);
+    }
+
+    .title{
+      font-size:34px;
+      font-weight:800;
+      margin-bottom:4px;
+      color:var(--amarelo);
+    }
+
+    .subtitle{
+      color:var(--muted);
+      margin-top:0;
+      margin-bottom:18px;
+    }
+
+    .visual{
+      border-radius:var(--radius);
+      background:#000;
+      padding:20px;
+      text-align:center;
+      font-weight:600;
+      color:#ccc;
+      margin-bottom:22px;
+    }
+
+    .btn{
+      padding:14px 16px;
+      border-radius:12px;
+      border:0;
+      cursor:pointer;
+      font-weight:600;
+      width:100%;
+      font-size:16px;
+      transition:0.25s;
+    }
+
+    .btn-primary{
+      background:linear-gradient(90deg, var(--verde), var(--amarelo));
+      color:#000;
+    }
+
+    .btn-primary:hover{
+      transform:scale(1.03);
+      filter:brightness(1.1);
+    }
+
+    .btn-option{
+      background:#072a21;
+      color:var(--text);
+      border:1px solid rgba(255,255,255,0.12);
+      margin-top:8px;
+    }
+
+    .btn-option:hover{
+      background:#0a3a2d;
+    }
+
+    .amount-box{
+      font-size:32px;
+      font-weight:700;
+      margin-bottom:14px;
+      color:var(--amarelo);
+    }
+
+    .bar-wrap{
+      width:100%;
+      height:14px;
+      background:#013123;
+      border-radius:50px;
+      overflow:hidden;
+      margin:12px 0 24px;
+    }
+
+    .bar{
+      height:100%;
+      width:0%;
+      background:linear-gradient(90deg, var(--amarelo), var(--verde));
+      transition:0.5s;
+    }
+
+    .reset{
+      font-size:13px;
+      cursor:pointer;
+      opacity:0.6;
+      margin-top:18px;
+      transition:0.2s;
+      color:var(--muted);
+    }
+
+    .reset:hover{
+      opacity:1;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="wrap">
+
+    <!-- =====================
+         COLUNA ESQUERDA
+    ====================== -->
+    <section class="card">
+      <h1 class="title">Vamos Libertar o Bolsonaro!!</h1>
+      <p class="subtitle">Alexandre de Moraes vai soltar Bolsonario se pagar fiança.Ajude-nos-Contribuição inicial: <strong>R$ 10,00</strong>,  você pode doar valores maiores,Ajude nosso Rei.</p>
+
+      </div>
+
+      <button class="btn btn-primary" id="btn10">Contribuir R$ 10</button>
+
+      <h3 style="margin-top:18px; font-size:18px;">Outros valores:</h3>
+
+      <button class="btn btn-option" data-link="https://pay.cakto.com.br/3etbn23" data-value="100">Contribuir R$ 100</button>
+      <button class="btn btn-option" data-link="https://pay.cakto.com.br/imwmaph" data-value="250">Contribuir R$ 250</button>
+      <button class="btn btn-option" data-link="https://pay.cakto.com.br/x8ftseo" data-value="500">Contribuir R$ 500</button>
+      <button class="btn btn-option" data-link="https://pay.cakto.com.br/s42vbgw" data-value="1000">Contribuir R$ 1000</button>
+
+    </section>
+
+    <!-- =====================
+         COLUNA DIREITA
+    ====================== -->
+    <aside class="card">
+      <h2 style="margin:0; font-size:22px;">Total arrecadado</h2>
+
+      <div class="amount-box" id="totalDisplay">
+        R$ 0,00
+      </div>
+
+      <div class="bar-wrap">
+        <div class="bar" id="bar"></div>
+      </div>
+
+      <div class="reset" id="resetBtn">Resetar valores deste dispositivo</div>
+    </aside>
+
+  </main>
+
+  <!-- ==========================
+        SCRIPT COMPLETO
+  =========================== -->
+  <script>
+    const STORAGE_TOTAL = "checkout_total_v12";
+    const LAST_AUTO = "last_auto_increment_v12";
+    const display = document.getElementById("totalDisplay");
+    const bar = document.getElementById("bar");
+
+    function format(v){
+      return v.toLocaleString("pt-BR", { style:"currency", currency:"BRL" });
+    }
+
+    function load(){
+      const raw = localStorage.getItem(STORAGE_TOTAL);
+      return raw ? parseFloat(raw) : 0;
+    }
+
+    function save(v){
+      localStorage.setItem(STORAGE_TOTAL, v.toFixed(2));
+    }
+
+    function render(){
+      const total = load();
+      display.textContent = format(total);
+
+      const percent = Math.min((total / 5000) * 100, 100); 
+      bar.style.width = percent + "%";
+    }
+
+    /* ========= AUTO AUMENTO A CADA 5 MIN ========= */
+
+    function autoIncrease() {
+      const last = localStorage.getItem(LAST_AUTO);
+      const now = Date.now();
+      const FIVE_MIN = 300000;
+
+      if (!last || now - parseInt(last) >= FIVE_MIN) {
+        const incremento = Math.floor(Math.random() * 40) + 10;
+
+        const novoTotal = load() + incremento;
+        save(novoTotal);
+
+        localStorage.setItem(LAST_AUTO, now.toString());
+        render();
+      }
+    }
+
+    autoIncrease();
+    setInterval(autoIncrease, 60000);
+
+    /* ========= BOTÕES ========= */
+
+    document.getElementById("btn10").addEventListener("click", () => {
+      const novo = load() + 10;
+      save(novo);
+      render();
+      window.open("https://pay.cakto.com.br/epah3jt_664215", "_blank");
+    });
+
+    document.querySelectorAll(".btn-option").forEach(btn=>{
+      btn.addEventListener("click",()=>{
+        const v = parseInt(btn.getAttribute("data-value"));
+        const novo = load() + v;
+        save(novo);
+        render();
+        window.open(btn.getAttribute("data-link"), "_blank");
+      });
+    });
+
+    document.getElementById("resetBtn").addEventListener("click",()=>{
+      if(confirm("Tem certeza que deseja resetar?")){
+        save(0);
+        localStorage.removeItem(LAST_AUTO);
+        render();
+      }
+    });
+
+    render();
+  </script>
+
+</body>
+</html>
+    
+  </body>
+  
+</html>
